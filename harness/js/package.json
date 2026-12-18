@@ -1,0 +1,19 @@
+{
+  "name": "bench-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The JavaScript libraries that bench.mjs benchmarks",
+  "dependencies": {
+    "@bbob/html": "4.5.0",
+    "@bbob/preset-html5": "4.5.0",
+    "bbcode": "0.1.5",
+    "bbcode-compiler": "0.1.12",
+    "bbcode-parser": "1.0.10",
+    "bbcodejs": "0.0.4",
+    "bulletin-board-code": "2.0.0",
+    "js-bbcode-parser": "6.0.0",
+    "nbbcjs": "1.1.2",
+    "xbbcode-parser": "0.3.1",
+    "ya-bbcode": "7.1.0"
+  }
+}

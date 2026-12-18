@@ -1,34 +1,16 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test binary, built with `go test -c`
-*.test
-
-# Code coverage profiles and other test artifacts
-*.out
-coverage.html
-coverage.txt
-coverage.xml
-*.coverprofile
-profile.cov
-
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# Go workspace file
+# Go workspace files
 go.work
 go.work.sum
 
-# env file
-.env
+# Rust's build output
+target/
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# Output of bench-full.sh
+bench.log
+
+# Editor settings
+.idea/
+
+# PHP and JavaScript libraries, if Composer or npm is run outside Docker
+vendor/
+node_modules/

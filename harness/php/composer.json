@@ -1,0 +1,12 @@
+{
+    "require": {
+        "chriskonnertz/bbcode": "1.1.2",
+        "genert/bbcode": "1.1.2",
+        "golonka/bbcodeparser": "3.0",
+        "jbbcode/jbbcode": "1.4.2",
+        "mjohnson/decoda": "6.13.0",
+        "s9e/text-formatter": "2.19.3",
+        "thunderer/shortcode": "0.7.7",
+        "vanilla/nbbc": "3.0.0"
+    }
+}

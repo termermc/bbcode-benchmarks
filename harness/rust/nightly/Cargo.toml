@@ -1,0 +1,13 @@
+[package]
+name = "bench-nightly"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# Needs nightly Rust, for the proc_macro_hygiene feature.
+bbclash = { git = "https://github.com/Deadman0451/BBClash", rev = "0f9acbe826ae2d16de78c9c93c40b2d3931cca76" }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

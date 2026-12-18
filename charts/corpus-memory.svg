@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="304" viewBox="0 0 760 304" role="img"><title>Memory allocated to render the same posts</title>
+<style>
+.surface{fill:#ffffff}.title{fill:#191919;font:600 15px sans-serif}.sub,.label,.value{fill:#666666;font:12px sans-serif}
+.bar{fill:#257de0}.grid{stroke:#e6e6e6}
+.panel{fill:#191919;font:600 13px sans-serif}
+@media (prefers-color-scheme:dark){.surface{fill:#191919}.title,.panel{fill:#efefef}
+.sub,.label,.value{fill:#9c9c9c}.bar{fill:#338ced}.grid{stroke:#333333}}
+</style>
+<rect class="surface" width="760" height="304" rx="6"/>
+<text class="title" x="16" y="26">Memory allocated to render the same posts</text>
+<text class="sub" x="16" y="44">Go libraries only, lower is better</text>
+<text class="label" x="180" y="70" text-anchor="end">fast-bbcode (Go)</text>
+<rect class="bar" x="190" y="58" width="4.0" height="16" rx="4"/>
+<text class="value" x="202.0" y="70">2.48 MB</text>
+<text class="label" x="180" y="96" text-anchor="end">vimagination/bbcode (Go)</text>
+<rect class="bar" x="190" y="84" width="4.0" height="16" rx="4"/>
+<text class="value" x="202.0" y="96">15.3 MB</text>
+<text class="label" x="180" y="122" text-anchor="end">namreg/bbgo (Go)</text>
+<rect class="bar" x="190" y="110" width="7.6" height="16" rx="4"/>
+<text class="value" x="205.6" y="122">37.5 MB</text>
+<text class="label" x="180" y="148" text-anchor="end">Azareal/Gosora (Go)</text>
+<rect class="bar" x="190" y="136" width="8.5" height="16" rx="4"/>
+<text class="value" x="206.5" y="148">41.9 MB</text>
+<text class="label" x="180" y="174" text-anchor="end">KitlerUA/bbparser (Go)</text>
+<rect class="bar" x="190" y="162" width="9.7" height="16" rx="4"/>
+<text class="value" x="207.7" y="174">48.2 MB</text>
+<text class="label" x="180" y="200" text-anchor="end">msg7086/lucid-bbcode (Go)</text>
+<rect class="bar" x="190" y="188" width="18.2" height="16" rx="4"/>
+<text class="value" x="216.2" y="200">89.9 MB</text>
+<text class="label" x="180" y="226" text-anchor="end">frustra/bbcode (Go)</text>
+<rect class="bar" x="190" y="214" width="36.9" height="16" rx="4"/>
+<text class="value" x="234.9" y="226">182 MB</text>
+<text class="label" x="180" y="252" text-anchor="end">moechat/parser (Go)</text>
+<rect class="bar" x="190" y="240" width="80.0" height="16" rx="4"/>
+<text class="value" x="278.0" y="252">396 MB</text>
+<text class="label" x="180" y="278" text-anchor="end">dracory/base/bbcode (Go)</text>
+<rect class="bar" x="190" y="266" width="440.0" height="16" rx="4"/>
+<text class="value" x="638.0" y="278">2.17 GB</text>
+</svg>

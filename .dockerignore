@@ -1,0 +1,11 @@
+.git
+.idea
+go.work
+go.work.sum
+build
+charts
+results*
+**/target
+*.log
+**/vendor
+**/node_modules

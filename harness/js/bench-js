@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs bench.mjs for each JavaScript library, each in its own process, passing the arguments on. Node.js has its default
+# settings, since a larger heap for new objects made no difference.
+set -eu
+for lib in Discourse Epochtalk @bbob/html bbcodejs js-bbcode-parser bbcode ya-bbcode bbcode-parser xbbcode-parser \
+	bulletin-board-code bbcode-compiler nbbcjs; do
+	/bench/bin/node /bench/js/bench.mjs "$lib" "$@"
+done

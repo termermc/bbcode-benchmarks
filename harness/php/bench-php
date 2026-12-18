@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs bench.php for each PHP library, each in its own process, passing the arguments on. PHP's JIT compiler is off by
+# default, but made nearly every library faster, so it is on.
+set -eu
+for lib in s9e/text-formatter thunderer/shortcode mjohnson/decoda jbbcode/jbbcode genert/bbcode chriskonnertz/bbcode \
+	vanilla/nbbc golonka/bbcodeparser; do
+	php -d opcache.enable_cli=1 -d opcache.validate_timestamps=0 -d opcache.file_update_protection=0 \
+		-d opcache.jit=tracing -d opcache.jit_buffer_size=256M /bench/php/bench.php "$lib" "$@"
+done

@@ -1,0 +1,16 @@
+[package]
+name = "bench-stable"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# perf is bbscope's own option for a faster regular expression engine.
+bbscope = { git = "https://github.com/randomouscrap98/bbscope-rust", rev = "027c78952c0ec08b1eeb379cc1a3491f7ebfad0a", features = ["perf"] }
+# Not on crates.io, where another crate has its name.
+usips-bbcode = { package = "bbcode", git = "https://github.com/usips/bbcode-rs", rev = "8b0c3744de703256fc3ecc23955a9d06d4f832d7" }
+bbcode-tagger = { git = "https://github.com/arviceblot/bbcode-tagger", rev = "272151501cc78d9e3f64c78714937429fbf3ad19" }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

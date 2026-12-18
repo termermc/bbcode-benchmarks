@@ -1,0 +1,4 @@
+[toolchain]
+# BBClash needs nightly Rust.
+channel = "nightly-2025-10-21"
+profile = "minimal"
