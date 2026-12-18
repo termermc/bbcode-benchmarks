@@ -16,7 +16,7 @@ ARG NODE_IMAGE=node:26.15.1-trixie@sha256:f7efbd697621b9f37c18767f5e02f116b23018
 # These were the fastest flags for both C and C++ libraries, though only by a few percent.
 ARG CFLAGS="-O3 -march=native -flto"
 
-# Go: the benchmarks, as a test binary, and the command that runs everything.
+# Go: the benchmarks, as test binaries, and the command that runs everything.
 FROM $GO_IMAGE AS go
 ENV GOTOOLCHAIN=local GOFLAGS=-mod=readonly
 WORKDIR /src/bbcode-benchmarks
@@ -35,7 +35,11 @@ if [ "$(go env GOARCH)" = amd64 ]; then
 	[ $level = v2 ] && has avx avx2 bmi1 bmi2 f16c fma abm movbe xsave && level=v3
 	export GOAMD64=$level
 fi
-go test -c -o /out/bin/go.test ./harness/go
+# Where the linker puts a function can change its speed by 20%, so this links the benchmarks with ten layouts, for
+# cmd/bench to use a different one in each round. The seeds are fixed, so that every build has the same ten.
+for seed in 1 2 3 4 5 6 7 8 9 10; do
+	go test -c -ldflags=-randlayout=$seed -o /out/bin/go.test.$seed ./harness/go
+done
 go build -o /out/bin/bench ./cmd/bench
 echo "Go: $(go version)${level:+, GOAMD64=$level}, GOGC=400" > /out/versions/go
 EOF

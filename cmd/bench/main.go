@@ -56,7 +56,8 @@ var harnesses = []harness{
 	{"bench-js", nil, true},
 }
 
-// goTest is the Go benchmarks' binary.
+// goTest is the Go benchmarks' name for -only. Their binaries have it too, followed by "." and the seed of the layout
+// that they were linked with, counting from 1.
 const goTest = "go.test"
 
 func main() {
@@ -81,6 +82,11 @@ func main() {
 
 	if _, err := os.Stat(bin); err != nil {
 		log.Fatal("this only runs in the image built from the Dockerfile: use bench-docker.sh")
+	}
+
+	layouts := goLayouts()
+	if len(layouts) == 0 {
+		log.Fatal("the image has no Go benchmarks")
 	}
 
 	// The harnesses for other languages read the posts from files.
@@ -123,9 +129,10 @@ func main() {
 			step(fmt.Sprintf("Round %d of %d", i+1, rounds))
 		}
 		// A larger heap than Go's default means fewer garbage collections, which helps the libraries that allocate
-		// the most.
+		// the most. Each round uses the next layout, so that no library's results depend on where the linker happened
+		// to put its functions.
 		if slices.Contains(selected, goTest) {
-			if err := run(&goResults, []string{"GOGC=400"}, filepath.Join(bin, goTest), goArgs...); err != nil {
+			if err := run(&goResults, []string{"GOGC=400"}, layouts[i%len(layouts)], goArgs...); err != nil {
 				log.Fatal(err)
 			}
 		}
@@ -182,11 +189,27 @@ func main() {
 		runs = "One round, which ran"
 	}
 	env = append(env, fmt.Sprintf("%s every benchmark once, for at least %v", runs, *benchtime))
+	if slices.Contains(selected, goTest) {
+		env = append(env, fmt.Sprintf("Function layouts used for the Go benchmarks, one per round: %d",
+			min(*count, len(layouts))))
+	}
 	var md bytes.Buffer
 	if err := r.WriteStats(&md, env); err != nil {
 		log.Fatal(err)
 	}
 	write("results.md", md.Bytes())
+}
+
+// goLayouts returns the paths of the Go benchmarks' binaries, which differ only in the order of their functions.
+func goLayouts() []string {
+	var paths []string
+	for seed := 1; ; seed++ {
+		path := filepath.Join(bin, fmt.Sprintf("%s.%d", goTest, seed))
+		if _, err := os.Stat(path); err != nil {
+			return paths
+		}
+		paths = append(paths, path)
+	}
 }
 
 // binaries returns the names of the benchmark binaries.

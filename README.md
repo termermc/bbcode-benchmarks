@@ -87,6 +87,11 @@ Every library is given the best conditions it can have:
 - bbscope is built with its `perf` feature, which makes its regular expressions faster.
 - The Go benchmarks run with `GOGC=400`, so the garbage collector runs a quarter as often. Every Go library was faster
   for it, those that allocate the most by up to 35%; higher settings made little difference.
+- Where the linker puts a function can change its speed: one fast-bbcode benchmark differed by about 20% between
+  builds whose hot functions had identical machine code. So the Go benchmarks are linked ten times, with their functions
+  in a different order each time (`-randlayout`, with fixed seeds), and each round uses the next of these. All the Go
+  libraries are in the same binary, so this applies to each of them. Use at least ten rounds, the default, to get all
+  ten layouts. The other languages' benchmarks have a single layout.
 - Libraries in C and C++ may return memory they keep, rather than a copy for each post.
 - PHP runs with OPcache and its tracing JIT, which is off by default. It made every PHP library faster, by up to 1.9
   times, except chriskonnertz/bbcode, which it made no difference to. Each library is set up once and stays warm, while
