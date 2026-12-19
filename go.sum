@@ -20,8 +20,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
 gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
-pkg.termer.net/fast-bbcode v0.0.0-20261218205048-c9ef17507d6c h1:ZNNwsdfXkTGKW3y2eB8cqzMzy2MlVJSbbd6yDzMtiN8=
-pkg.termer.net/fast-bbcode v0.0.0-20261218205048-c9ef17507d6c/go.mod h1:R8CXdVA4oqsnbU/h3bkKtpH1lTQNpcaWLzXpFI9Ns6s=
+pkg.termer.net/fast-bbcode v0.0.0-20261219004402-ece26cde7777 h1:vc34ln6TU0pjUzGLQYggs8S+0csF4Vgu/RtUnDiOZjs=
+pkg.termer.net/fast-bbcode v0.0.0-20261219004402-ece26cde7777/go.mod h1:R8CXdVA4oqsnbU/h3bkKtpH1lTQNpcaWLzXpFI9Ns6s=
 vimagination.zapto.org/bbcode v1.0.1 h1:H8au4nufx2mzXeOkh/lCyQJzQDL2UnhKQh6e3UNT1yk=
 vimagination.zapto.org/bbcode v1.0.1/go.mod h1:rUE7bc0Xs6Xe1tFPZJho7b7fxfcilmTD0ZK85I701d8=
 vimagination.zapto.org/parser v1.0.3 h1:92c0HzyclrZa+ywEa/ensE69Baol0/tXqU6ExsS9olM=
