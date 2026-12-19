@@ -26,6 +26,8 @@ pkg.termer.net/fast-bbcode v0.0.0-20261219011504-015e2bef6199 h1:++3Y9lmJU7KQ99o
 pkg.termer.net/fast-bbcode v0.0.0-20261219011504-015e2bef6199/go.mod h1:R8CXdVA4oqsnbU/h3bkKtpH1lTQNpcaWLzXpFI9Ns6s=
 pkg.termer.net/fast-bbcode v0.0.0-20261219055516-51a8e87cedc7 h1:Mz0nhuvKiZ6GXDjnhTg6eWPJTuIfIV6DIOuGFKZgnZQ=
 pkg.termer.net/fast-bbcode v0.0.0-20261219055516-51a8e87cedc7/go.mod h1:R8CXdVA4oqsnbU/h3bkKtpH1lTQNpcaWLzXpFI9Ns6s=
+pkg.termer.net/fast-bbcode v0.0.0-20261219061410-ec8c59cbbdd7 h1:YMpghTNd4UkHLJKUPvarLlsHpd41ZqcJuKcPc5VCjlY=
+pkg.termer.net/fast-bbcode v0.0.0-20261219061410-ec8c59cbbdd7/go.mod h1:R8CXdVA4oqsnbU/h3bkKtpH1lTQNpcaWLzXpFI9Ns6s=
 vimagination.zapto.org/bbcode v1.0.1 h1:H8au4nufx2mzXeOkh/lCyQJzQDL2UnhKQh6e3UNT1yk=
 vimagination.zapto.org/bbcode v1.0.1/go.mod h1:rUE7bc0Xs6Xe1tFPZJho7b7fxfcilmTD0ZK85I701d8=
 vimagination.zapto.org/parser v1.0.3 h1:92c0HzyclrZa+ywEa/ensE69Baol0/tXqU6ExsS9olM=

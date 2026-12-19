@@ -10,7 +10,7 @@ require (
 	github.com/moechat/parser v0.0.0-20140116100209-94da09f8408b
 	github.com/msg7086/lucid-bbcode v1.0.0
 	github.com/namreg/bbgo v1.0.0
-	pkg.termer.net/fast-bbcode v0.0.0-20261219055516-51a8e87cedc7
+	pkg.termer.net/fast-bbcode v0.0.0-20261219061410-ec8c59cbbdd7
 	vimagination.zapto.org/bbcode v1.0.1
 )
 
