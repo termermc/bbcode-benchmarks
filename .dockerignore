@@ -9,3 +9,4 @@ results*
 *.log
 **/vendor
 **/node_modules
+php-fast-bbcode

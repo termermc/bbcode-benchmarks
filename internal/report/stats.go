@@ -45,24 +45,36 @@ func (r *Results) WriteStats(w io.Writer, env []string) error {
 				cases = append(cases, c)
 			}
 		}
-		// Libraries are ordered by their total time for one post of each kind.
+		// Libraries are ordered by how many times slower than the fastest they are for each kind of post, on average
+		// (the geometric mean), so that a library without results for some kinds isn't ranked higher for it.
+		best := map[string]float64{}
+		for _, c := range cases {
+			for _, res := range group[c] {
+				best[c] = max(best[c], res.median("posts/s"))
+			}
+		}
 		var libs []string
-		total := map[string]float64{}
+		logs := map[string]float64{}
+		n := map[string]int{}
 		for _, lib := range r.libs {
 			for _, c := range cases {
 				if res, ok := group[c][lib]; ok {
 					if !slices.Contains(libs, lib) {
 						libs = append(libs, lib)
 					}
-					total[lib] += 1 / res.median("posts/s")
+					logs[lib] += math.Log(best[c] / res.median("posts/s"))
+					n[lib]++
 				}
 			}
 		}
+		slowness := func(lib string) float64 {
+			return logs[lib] / float64(n[lib])
+		}
 		slices.SortStableFunc(libs, func(a, b string) int {
 			switch {
-			case total[a] < total[b]:
+			case slowness(a) < slowness(b):
 				return -1
-			case total[a] > total[b]:
+			case slowness(a) > slowness(b):
 				return 1
 			}
 			return 0
@@ -81,7 +93,8 @@ func (r *Results) WriteStats(w io.Writer, env []string) error {
 			sb.WriteString("\n")
 		}
 	}
-	table("Posts rendered to HTML", "Posts per second, for each kind of post in posts/posts.go.", r.res["Compare"])
+	table("Posts rendered to HTML", "Posts per second, for each kind of post in posts/posts.go. A library has no "+
+		"result for the kinds that it can't render, which posts.Unsupported lists.", r.res["Compare"])
 	table("Posts parsed into a tree", "Posts per second, for libraries that can parse without rendering.",
 		r.res["Parse"])
 

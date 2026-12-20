@@ -5,13 +5,23 @@
 mod bench;
 
 use bench::Contender;
+use std::sync::Arc;
 
 const RENDER: &[Contender] = &[
-    // The extended tags include [quote] and [code], which the default ones don't.
+    // The extended tags include [quote] and [code], which the default ones don't. It has no colors, so this adds them.
     Contender {
         name: "bbscope_(Rust)",
         make: || {
-            let b = bbscope::BBCode::from_config(bbscope::BBCodeTagConfig::extended(), None).unwrap();
+            let color = bbscope::ScopeInfo::basic(Arc::new(|open, body, _| {
+                let color = open.as_ref().and_then(|c| c.name("attr")).map_or("", |m| m.as_str());
+                if color.is_empty() || !color.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'#') {
+                    return body.to_string();
+                }
+                format!(r#"<span style="color:{color}">{body}</span>"#)
+            }));
+            let mut added = Vec::new();
+            bbscope::BBCode::add_tagmatcher(&mut added, "color", color, None, None).unwrap();
+            let b = bbscope::BBCode::from_config(bbscope::BBCodeTagConfig::extended(), Some(added)).unwrap();
             Box::new(move |src| b.parse(src))
         },
     },

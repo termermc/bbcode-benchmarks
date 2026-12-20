@@ -1,5 +1,6 @@
 // The JavaScript libraries to benchmark, and the parsers of two forums written in JavaScript. Each function sets one up
-// and returns a function that renders a post to HTML. All of them come with tags, which are used as they are.
+// and returns a function that renders a post to HTML. All of them come with tags, which are used as they are. Where
+// a library has no quotes or no colors, they are added in the way that the library offers, if it has one.
 
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -17,6 +18,9 @@ const load = (name) => {
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
 const escape = (src) => src.replace(/[&<>"']/g, (c) => entities[c]);
 
+/** The colors allowed where they are added to a library: names and hexadecimal ones. */
+const safeColor = /^(#[0-9a-f]{3,8}|[a-z]+)$/i;
+
 export default {
 	// Discourse renders posts on its server with this bundle, which its own build script made. It handles Markdown and
 	// HTML as well as BBCode. Nothing here has a database, so looking up users, topics, uploads and hashtags finds
@@ -28,8 +32,35 @@ export default {
 		globalThis.__Ruby = { t: (key) => key };
 		vm.runInThisContext(fs.readFileSync(new URL('forums/discourse.js', import.meta.url), 'utf8'));
 		const DiscourseMarkdownIt = globalThis.require('discourse-markdown-it/index').default;
+		// It has no colors, so this adds them as a plugin would.
+		const color = {
+			id: 'color',
+			priority: 0,
+			setup(helper) {
+				helper.registerPlugin((md) => {
+					md.inline.bbcode.ruler.push('color', {
+						tag: 'color',
+						wrap(open, close, { attrs }) {
+							const color = attrs._default;
+							if (!safeColor.test(color)) {
+								return;
+							}
+							Object.assign(open, {
+								type: 'color_open', tag: 'span', nesting: 1, content: '', attrs: [['style', `color:${color}`]],
+							});
+							Object.assign(close, { type: 'color_close', tag: 'span', nesting: -1, content: '' });
+						},
+					});
+				});
+				// Its HTML sanitizer would remove the style otherwise.
+				helper.allowList({
+					custom: (tag, name, value) =>
+						tag === 'span' && name === 'style' && value.startsWith('color:') && safeColor.test(value.slice(6)),
+				});
+			},
+		};
 		// The server makes a new engine for every post, but the editor's preview keeps one, as this does.
-		const engine = DiscourseMarkdownIt.withDefaultFeatures().withOptions({
+		const engine = DiscourseMarkdownIt.withCustomFeatures([color]).withOptions({
 			// The defaults in Discourse's config/site_settings.yml.
 			siteSettings: {
 				allowed_href_schemes: '',
@@ -87,8 +118,16 @@ export default {
 		return (src) => parser.toHTML(src);
 	},
 
+	// It has no quotes, so this adds them, with patterns like its own: they match the innermost tag, and it replaces until
+	// nothing matches. It has escaped the post by then.
 	'js-bbcode-parser': () => {
-		const parser = load('js-bbcode-parser');
+		const Parser = load('js-bbcode-parser/parser');
+		const content = '((?:(?!\\[quote[\\]=\\s])[\\s\\S])+?)';
+		const parser = new Parser({
+			...load('js-bbcode-parser/codes'),
+			[`\\[quote\\]${content}\\[/quote\\]`]: '<blockquote>$1</blockquote>',
+			[`\\[quote=([^\\[\\]]+)\\]${content}\\[/quote\\]`]: '<blockquote><cite>$1 said:</cite>$2</blockquote>',
+		});
 		return (src) => parser.parse(src);
 	},
 
@@ -106,12 +145,20 @@ export default {
 		};
 	},
 
+	// It has no colors, so this adds them.
 	'ya-bbcode': () => {
 		const YaBBCode = load('ya-bbcode');
 		const parser = new YaBBCode();
+		parser.registerTag('color', {
+			type: 'replace',
+			open: (color) => safeColor.test(color) ? `<span style="color:${color}">` : '<span>',
+			close: '</span>',
+		});
 		return (src) => parser.parse(src);
 	},
 
+	// It has no quotes or colors, and they can't be added: it only recognizes options in quotes, as in [color="red"], so
+	// [color=red] would stay as text, and a closing tag without an opening one makes it give up on the whole post.
 	'bbcode-parser': () => {
 		const BBCodeParser = require('bbcode-parser');
 		const parser = new BBCodeParser(BBCodeParser.defaultTags());

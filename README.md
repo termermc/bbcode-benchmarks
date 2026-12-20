@@ -105,8 +105,8 @@ Every library is given the best conditions it can have:
 - V8 can return a string that is still in pieces, and only joins them when something reads it. The harness reads one
   character of each result, so that this is timed, as it is for the other languages. It cost at most about 14%.
 - Discourse's server sets its engine up again for every post, but the preview in its editor keeps one, so the harness
-  does too. It has Discourse's default settings and no plugins, and looking up users, topics and uploads, for which
-  Discourse asks its database, finds nothing at once.
+  does too. It has Discourse's default settings and no plugins other than one for colors. Looking up users, topics and
+  uploads, for which Discourse asks its database, finds nothing at once.
 - The Go libraries return a new string for each post. Where one can write to a reused buffer instead, as fast-bbcode and
   vimagination/bbcode can, its benchmark still copies the result into a string.
 
@@ -194,14 +194,49 @@ Left out:
 - [SCEditor](https://github.com/samclarke/SCEditor) and [WysiBB](https://github.com/jordandelozier/wysibb) (JavaScript),
   which are editors that need a browser, and bbcode-to-react and @bbob/react, which make React elements, not HTML.
 
-The libraries support different tags, so they don't all do the same work. Those that leave `[quote=…]`, `[list]` or
-`[color=…]` as text, as Gosora, KitlerUA/bbparser, moechat/parser, jbbcode/jbbcode, genert/bbcode and
-golonka/bbcodeparser do with some of them, have less to do for posts with those tags. genert/bbcode and
-golonka/bbcodeparser are fastest on the `rainbow` post because they leave all of its `[color=red]` tags as they are.
+### Tags added to libraries
 
-Of the JavaScript ones, bbcode-parser has no quotes, lists, colors or sizes, and only takes links in quotes, as in
-`[url="…"]`. Discourse has no lists, colors or sizes as BBCode, ya-bbcode has no colors or sizes, and js-bbcode-parser
-has no quotes and needs a `[/*]` after each list item.
+Some libraries have no `[quote=…]` or `[color=…]` by default. Leaving those as text is less work than rendering them, so
+the harnesses add them in whatever way the library offers its users:
+
+| Library | Added | With |
+|---|---|---|
+| KitlerUA/bbparser | quotes | its `Handlers` map |
+| moechat/parser | quotes | `AddBbToken` |
+| msg7086/lucid-bbcode | colors | `WithTag` |
+| bbscope | colors | additional matchers |
+| genert/bbcode | colors, and quotes with an author | `addParser` |
+| golonka/bbcodeparser | colors with names, as it only has hexadecimal ones | `setParser` |
+| jbbcode/jbbcode | quotes | `addBBCode` |
+| Discourse | colors | a Markdown feature, as its plugins do |
+| js-bbcode-parser | quotes | codes given to its constructor |
+| ya-bbcode | colors | `registerTag` |
+
+### Posts that some libraries can't render
+
+A library that leaves a post's tags as text has less to do than the others, so its result for that post isn't reported.
+The harnesses still run it, and `./bench-docker.sh -outputs` shows what it makes of the post. `Unsupported` in
+`posts/posts.go` lists these:
+
+| Library | Not reported | Why |
+|---|---|---|
+| Azareal/Gosora | nested quotes, typical, code, list, rainbow | Its tags are fixed, with no quotes with an author, lists or colors, and its `[code]` needs a new line. |
+| dracory/base/bbcode | nested quotes | Its tags are fixed, with no quotes with an author. |
+| frustra/bbcode, moechat/parser | list | They have no lists. |
+| KitlerUA/bbparser | code | Its `[code]` needs a new line. |
+| jbbcode/jbbcode | code, list | It has neither. |
+| Discourse | nested quotes, list | Each quote has to start on its own line, and it has no lists as BBCode. |
+| js-bbcode-parser | list | It needs a `[/*]` after each list item. |
+| bbcode-parser | nested quotes, typical, list, article, rainbow | It only recognizes options in quotes, as in `[color="red"]`, and has no quotes, lists, colors or sizes. |
+| bbcode-compiler | nested quotes | It only renders the outermost quote. |
+
+The `typical` and `article` posts have many tags, so a library is only left out of them if it renders few of those. Some
+that are reported leave one of them as text: in `typical`, dracory/base/bbcode the quote, and frustra/bbcode,
+moechat/parser, jbbcode/jbbcode and Discourse the list; in `article`, many libraries the sizes, and thunderer/shortcode
+the link. Every library renders the real forum posts.
+
+The table of results orders libraries by how many times slower than the fastest they are for each kind of post, on
+average, so that leaving a post out doesn't rank a library higher.
 
 ## Adding a library
 
@@ -212,7 +247,9 @@ has no quotes and needs a `[/*]` after each list item.
 2. Pin its version, in its language's lock file or by commit in the `Dockerfile`.
 3. Set it up once and reuse that for every post, if its API allows that, and use its fastest documented settings.
 4. Check what it makes of each kind of post with `./bench-docker.sh -outputs`.
-5. Add it to the tables above, with anything that makes its results less comparable.
+5. If it has no quotes or colors, add them in the way that it offers its users, if there is one.
+6. If it still leaves a post's tags as text, add the post to its entry in `Unsupported` in `posts/posts.go`.
+7. Add it to the tables above, with anything that makes its results less comparable.
 
 A library in another language needs a harness that takes the arguments described in `harness/bench.h` and prints results
 in Go's format.

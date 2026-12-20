@@ -21,12 +21,13 @@ const CorpusPath = "sample/anonymized.jsonl"
 
 const sentence = "The quick brown fox jumps over the lazy dog, then stops to think about what it has done and why. "
 
-// Kinds are made-up posts of the kinds that forums have, limited to tags that most libraries support.
+// Kinds are made-up posts of the kinds that forums have, limited to tags that most libraries support. Spaces in their
+// names are written as "_", as in the results.
 var Kinds = []Post{
 	{"one-liner", "lol same, thanks for posting"},
 	{"plain", strings.TrimSpace(strings.Repeat(sentence, 3))},
 	{"reply", "[b]Bob[/b] I agree, [b]this[/b] is the way to go: [url]https://example.com/thread/123[/url]"},
-	{"quotes", `[quote=Al][quote=Bo][quote=Cy]` + strings.Repeat(sentence+"[/quote]", 3) + "\nAgreed."},
+	{"nested_quotes", `[quote=Al][quote=Bo][quote=Cy]` + strings.Repeat(sentence+"[/quote]", 3) + "\nAgreed."},
 	{"typical", `[quote=Bob]I think [b]this[/b] is [i]great[/i].[/quote]
 Hey alice, have a look at [url=https://example.com/a?b=c]this page[/url]!
 It's a fairly ordinary comment with a few sentences of plain text in it, array[0] included.
@@ -41,6 +42,30 @@ It's a fairly ordinary comment with a few sentences of plain text in it, array[0
 	{"list", list()},
 	{"article", article()},
 	{"rainbow", strings.Repeat("[color=red]a[/color][color=blue]b[/color]", 100)},
+}
+
+// Unsupported are the kinds of post that each library can't render, by the library's name in the results with
+// spaces: those whose main tags it leaves as text, or, for the posts with many tags, most of whose tags it does. Its
+// results for them aren't reported, since it would be timed doing less work than the others. Run the benchmarks with
+// -outputs to see what each library makes of each post.
+var Unsupported = map[string][]string{
+	// Its tags are fixed, and have no quotes with an author, lists or colors, and its [code] needs a new line.
+	"Azareal/Gosora (Go)": {"nested quotes", "typical", "code", "list", "rainbow"},
+	// Its tags are fixed, and have no quotes with an author.
+	"dracory/base/bbcode (Go)": {"nested quotes"},
+	"frustra/bbcode (Go)":      {"list"},
+	"moechat/parser (Go)":      {"list"},
+	// Its [code] needs a new line.
+	"KitlerUA/bbparser (Go)": {"code"},
+	"jbbcode/jbbcode (PHP)":  {"code", "list"},
+	// Each quote has to start on its own line, so it only renders the outermost.
+	"Discourse (JS)": {"nested quotes", "list"},
+	// It needs a [/*] after each list item.
+	"js-bbcode-parser (JS)": {"list"},
+	// It only recognizes options in quotes, as in [color="red"], and has no quotes, lists, colors or sizes.
+	"bbcode-parser (JS)": {"nested quotes", "typical", "list", "article", "rainbow"},
+	// It only renders the outermost quote.
+	"bbcode-compiler (JS)": {"nested quotes"},
 }
 
 func list() string {

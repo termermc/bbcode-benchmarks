@@ -1,6 +1,6 @@
 // Package report turns benchmark results in Go's format into SVG bar charts and a Markdown summary. It reads the
-// results of the Go benchmarks and of the harnesses for other languages, which all write "_" for each space in a
-// library's name.
+// results of the Go benchmarks and of the harnesses for other languages, which all write "_" for each space in the
+// name of a library or a kind of post.
 //
 // Every figure is the median of the runs.
 package report
@@ -37,6 +37,18 @@ func Parse(r io.Reader) (*Results, error) {
 		return nil, fmt.Errorf("no benchmark results")
 	}
 	return &Results{res, libs, cases}, nil
+}
+
+// Exclude removes the results of the libraries for the kinds of post that they can't render, which are given by
+// library.
+func (r *Results) Exclude(unsupported map[string][]string) {
+	for lib, cases := range unsupported {
+		for _, c := range cases {
+			for _, group := range r.res {
+				delete(group[c], lib)
+			}
+		}
+	}
 }
 
 // WriteCharts writes the charts into dir, returning their paths.
@@ -128,7 +140,7 @@ func parse(sc *bufio.Scanner) (res results, libs, cases []string, err error) {
 			if len(rest) < 2 {
 				continue
 			}
-			c, rest = rest[0], rest[1:]
+			c, rest = strings.ReplaceAll(rest[0], "_", " "), rest[1:]
 		}
 		lib := strings.Join(rest, "/")
 		if i := strings.LastIndexByte(lib, '-'); i >= 0 {

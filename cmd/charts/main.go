@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/termermc/bbcode-benchmarks/internal/report"
+	"github.com/termermc/bbcode-benchmarks/posts"
 )
 
 func main() {
@@ -25,6 +26,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	r.Exclude(posts.Unsupported)
 	paths, err := r.WriteCharts(*out)
 	if err != nil {
 		log.Fatal(err)

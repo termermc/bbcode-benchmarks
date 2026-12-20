@@ -176,6 +176,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	r.Exclude(posts.Unsupported)
 	paths, err := r.WriteCharts(filepath.Join(*out, "charts"))
 	if err != nil {
 		log.Fatal(err)

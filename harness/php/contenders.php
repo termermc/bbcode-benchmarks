@@ -2,6 +2,7 @@
 
 // The PHP libraries to benchmark. Each function sets a library up and returns one that renders a post to HTML. Where a
 // library comes with tags, those are used. Where it leaves them to its users, they are like the other libraries'.
+// Where it has no quotes or no colors, they are added in the way that the library offers.
 
 declare(strict_types=1);
 
@@ -12,6 +13,12 @@ use Thunder\Shortcode\HandlerContainer\HandlerContainer;
 use Thunder\Shortcode\Parser\RegularParser;
 use Thunder\Shortcode\Processor\Processor;
 use Thunder\Shortcode\Shortcode\ShortcodeInterface;
+
+// For libraries whose tags are regular expressions, which replace until nothing matches. These match the innermost tag,
+// so that nested tags are paired correctly. The possessive quantifiers keep long posts from exceeding PCRE's limits.
+$innermost = fn(string $tag, string $option): string =>
+	"/\\[$tag$option\\]((?:[^\\[]++|\\[(?!\\/?{$tag}[\\]=]))*+)\\[\\/$tag\\]/s";
+$colorOption = '=(#[0-9A-Fa-f]{3,8}|[A-Za-z]+)';
 
 return [
 	// Its users pick the tags. Forums such as phpBB and Flarum build on it, with their own tags and more plugins than
@@ -61,14 +68,21 @@ return [
 		return fn(string $src): string => $decoda->reset($src)->parse();
 	},
 
+	// It has no quotes, so this adds them.
 	'jbbcode/jbbcode' => function (): Closure {
 		$parser = new JBBCode\Parser();
 		$parser->addCodeDefinitionSet(new JBBCode\DefaultCodeDefinitionSet());
+		$parser->addBBCode('quote', '<blockquote>{param}</blockquote>');
+		$parser->addBBCode('quote', '<blockquote><cite>{option} said:</cite>{param}</blockquote>', true);
 		return fn(string $src): string => $parser->parse($src)->getAsHtml();
 	},
 
-	'genert/bbcode' => function (): Closure {
+	// It has no colors, and its quotes can't have an author, so this adds both.
+	'genert/bbcode' => function () use ($innermost, $colorOption): Closure {
 		$bbcode = new Genert\BBCode\BBCode();
+		$bbcode->addParser('color', $innermost('color', $colorOption), '<span style="color:$1">$2</span>', '$2');
+		$bbcode->addParser('namedquote', $innermost('quote', '=([^\]]+)'),
+			'<blockquote><cite>$1 said:</cite>$2</blockquote>', '$2');
 		return fn(string $src): string => $bbcode->convertToHtml($src);
 	},
 
@@ -82,8 +96,10 @@ return [
 		return fn(string $src): string => $bbcode->parse($src);
 	},
 
-	'golonka/bbcodeparser' => function (): Closure {
+	// Its colors can only be hexadecimal, so this replaces them with ones that can have names too.
+	'golonka/bbcodeparser' => function () use ($innermost, $colorOption): Closure {
 		$bbcode = new Golonka\BBCode\BBCodeParser();
+		$bbcode->setParser('color', $innermost('color', $colorOption), '<font color="$1">$2</font>', '$2');
 		return fn(string $src): string => $bbcode->parse($src);
 	},
 ];
