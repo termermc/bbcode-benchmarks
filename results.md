@@ -5,7 +5,7 @@ Medians of every run, on one thread. Written by `bench-docker.sh`; see README.md
 ## Environment
 
 - CPU: Intel(R) Xeon(R) W-11855M CPU @ 3.20GHz, 12 threads
-- Kernel: Linux 7.3.8-arch1-1
+- Kernel: Linux 7.3.9-arch1-1
 - Base image: Debian GNU/Linux 13 (trixie)
 - C compiler: cc (Debian 14.2.0-19) 14.2.0, -O3 -march=native -flto
 - PECL bbcode: esminis/php_pecl_bbcode at 00a994e0837953dcd0294ca9de3741b7a4ae66cd
@@ -28,89 +28,89 @@ The 8,000 anonymized forum posts in sample/anonymized.jsonl, rendered to HTML. M
 
 | Library | Posts per second | MB per second | Memory | Allocations |
 |---|--:|--:|--:|--:|
-| fast-bbcode (Go) | 2.18M | 584.0 | 2.48 MB | 8.02k |
-| ya-bbcode (JS) | 883k | 236.3 | – | – |
-| Azareal/Gosora (Go) | 691k | 184.9 | 41.9 MB | 84.4k |
-| genert/bbcode (PHP) | 682k | 182.5 | – | – |
-| bbcode (JS) | 664k | 177.5 | – | – |
-| golonka/bbcodeparser (PHP) | 626k | 167.5 | – | – |
-| usips/bbcode-rs (Rust) | 528k | 141.1 | – | – |
-| PECL bbcode (C) | 482k | 129.0 | – | – |
-| KitlerUA/bbparser (Go) | 469k | 125.4 | 48.2 MB | 28.8k |
-| bbcode-parser (JS) | 407k | 108.8 | – | – |
-| BBClash (Rust) | 337k | 90.2 | – | – |
-| bbcode-compiler (JS) | 299k | 79.8 | – | – |
-| vimagination/bbcode (Go) | 292k | 78.0 | 15.3 MB | 316k |
-| jbbcode/jbbcode (PHP) | 260k | 69.4 | – | – |
-| msg7086/lucid-bbcode (Go) | 245k | 65.6 | 89.9 MB | 269k |
-| bbcodejs (JS) | 236k | 63.2 | – | – |
-| frustra/bbcode (Go) | 199k | 53.2 | 182 MB | 460k |
-| js-bbcode-parser (JS) | 190k | 50.8 | – | – |
+| fast-bbcode (Go) | 2.27M | 607.0 | 2.48 MB | 8.02k |
+| ya-bbcode (JS) | 900k | 240.6 | – | – |
+| Azareal/Gosora (Go) | 689k | 184.2 | 41.9 MB | 84.4k |
+| bbcode (JS) | 667k | 178.5 | – | – |
+| genert/bbcode (PHP) | 616k | 164.7 | – | – |
+| golonka/bbcodeparser (PHP) | 609k | 162.9 | – | – |
+| usips/bbcode-rs (Rust) | 531k | 141.9 | – | – |
+| PECL bbcode (C) | 484k | 129.5 | – | – |
+| KitlerUA/bbparser (Go) | 468k | 125.2 | 48.8 MB | 31.7k |
+| bbcode-parser (JS) | 411k | 109.8 | – | – |
+| BBClash (Rust) | 342k | 91.4 | – | – |
+| bbcode-compiler (JS) | 300k | 80.1 | – | – |
+| vimagination/bbcode (Go) | 291k | 77.7 | 15.3 MB | 316k |
+| jbbcode/jbbcode (PHP) | 255k | 68.3 | – | – |
+| msg7086/lucid-bbcode (Go) | 242k | 64.7 | 90.0 MB | 277k |
+| bbcodejs (JS) | 239k | 64.0 | – | – |
+| frustra/bbcode (Go) | 197k | 52.7 | 182 MB | 460k |
 | bulletin-board-code (JS) | 188k | 50.3 | – | – |
-| bbcodelib (C++) | 180k | 48.3 | – | – |
-| namreg/bbgo (Go) | 157k | 42.0 | 37.5 MB | 420k |
-| xbbcode-parser (JS) | 147k | 39.4 | – | – |
-| s9e/text-formatter (PHP) | 138k | 36.9 | – | – |
-| bbscope (Rust) | 114k | 30.4 | – | – |
-| Epochtalk (JS) | 108k | 28.9 | – | – |
-| moechat/parser (Go) | 80.8k | 21.6 | 396 MB | 696k |
-| vanilla/nbbc (PHP) | 78.1k | 20.9 | – | – |
-| @bbob/html (JS) | 72.5k | 19.4 | – | – |
-| nbbcjs (JS) | 46.7k | 12.5 | – | – |
-| thunderer/shortcode (PHP) | 23.9k | 6.4 | – | – |
-| Discourse (JS) | 15.0k | 4.0 | – | – |
-| dracory/base/bbcode (Go) | 5.66k | 1.5 | 2.17 GB | 17.8M |
+| bbcodelib (C++) | 181k | 48.4 | – | – |
+| js-bbcode-parser (JS) | 171k | 45.8 | – | – |
+| namreg/bbgo (Go) | 156k | 41.8 | 37.5 MB | 420k |
+| xbbcode-parser (JS) | 148k | 39.5 | – | – |
+| s9e/text-formatter (PHP) | 140k | 37.4 | – | – |
+| bbscope (Rust) | 112k | 29.9 | – | – |
+| Epochtalk (JS) | 110k | 29.4 | – | – |
+| moechat/parser (Go) | 80.4k | 21.5 | 396 MB | 699k |
+| vanilla/nbbc (PHP) | 77.4k | 20.7 | – | – |
+| @bbob/html (JS) | 71.4k | 19.1 | – | – |
+| nbbcjs (JS) | 47.4k | 12.7 | – | – |
+| thunderer/shortcode (PHP) | 24.1k | 6.4 | – | – |
+| Discourse (JS) | 14.9k | 4.0 | – | – |
+| dracory/base/bbcode (Go) | 5.65k | 1.5 | 2.17 GB | 17.8M |
 | mjohnson/decoda (PHP) | 3.50k | 0.9 | – | – |
-| chriskonnertz/bbcode (PHP) | 2.93k | 0.8 | – | – |
+| chriskonnertz/bbcode (PHP) | 2.94k | 0.8 | – | – |
 
 ## Posts rendered to HTML
 
-Posts per second, for each kind of post in posts/posts.go.
+Posts per second, for each kind of post in posts/posts.go. A library has no result for the kinds that it can't render, which posts.Unsupported lists.
 
-| Library | one-liner | plain | reply | quotes | typical | code | list | article | rainbow |
+| Library | one-liner | plain | reply | nested quotes | typical | code | list | article | rainbow |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| fast-bbcode (Go) | 10.6M | 4.19M | 1.83M | 1.33M | 724k | 698k | 389k | 94.2k | 49.9k |
-| genert/bbcode (PHP) | 991k | 793k | 663k | 748k | 379k | 183k | 196k | 66.3k | 170k |
-| golonka/bbcodeparser (PHP) | 1.08M | 873k | 688k | 347k | 300k | 188k | 177k | 62.1k | 124k |
-| ya-bbcode (JS) | 6.94M | 6.16M | 757k | 574k | 219k | 92.9k | 197k | 68.7k | 23.2k |
-| bbcode (JS) | 4.13M | 3.38M | 414k | 327k | 157k | 82.8k | 71.9k | 45.1k | 13.1k |
-| js-bbcode-parser (JS) | 352k | 253k | 199k | 236k | 126k | 88.1k | 100k | 16.3k | 19.2k |
-| usips/bbcode-rs (Rust) | 6.33M | 615k | 637k | 336k | 215k | 80.2k | 87.9k | 14.2k | 15.2k |
-| msg7086/lucid-bbcode (Go) | 349k | 334k | 202k | 188k | 104k | 30.1k | 52.3k | 23.4k | 18.1k |
-| PECL bbcode (C) | 995k | 667k | 404k | 229k | 115k | 164k | 48.3k | 24.4k | 7.30k |
-| BBClash (Rust) | 2.36M | 775k | 508k | 285k | 164k | 22.6k | 67.3k | 15.9k | 10.1k |
-| vimagination/bbcode (Go) | 1.91M | 524k | 264k | 225k | 98.4k | 34.7k | 52.5k | 10.4k | 6.56k |
-| bbcode-parser (JS) | 1.47M | 1.17M | 282k | 192k | 166k | 60.9k | 58.1k | 40.9k | 3.93k |
-| Azareal/Gosora (Go) | 11.5M | 3.84M | 933k | 582k | 308k | 148k | 282k | 2.99k | 43.7k |
-| KitlerUA/bbparser (Go) | 12.3M | 4.88M | 909k | 1.52M | 250k | 8.92k | 74.9k | 16.8k | 5.36k |
-| bbcode-compiler (JS) | 705k | 728k | 220k | 185k | 81.3k | 8.35k | 40.2k | 20.4k | 4.27k |
-| namreg/bbgo (Go) | 952k | 342k | 198k | 139k | 59.6k | 11.4k | 27.2k | 6.89k | 4.18k |
-| frustra/bbcode (Go) | 1.44M | 1.12M | 193k | 168k | 58.4k | 14.3k | 28.1k | 8.91k | 3.35k |
-| bbcodelib (C++) | 1.38M | 129k | 287k | 93.4k | 93.7k | 24.2k | 35.7k | 3.77k | 5.63k |
-| bbcodejs (JS) | 1.73M | 1.12M | 176k | 118k | 44.0k | 12.1k | 17.4k | 9.65k | 2.28k |
-| bulletin-board-code (JS) | 1.56M | 851k | 137k | 123k | 37.5k | 8.39k | 14.9k | 7.12k | 2.39k |
-| jbbcode/jbbcode (PHP) | 1.93M | 1.68M | 143k | 124k | 38.3k | 10.3k | 20.1k | 8.40k | 1.83k |
-| bbscope (Rust) | 1.07M | 66.7k | 230k | 49.9k | 63.3k | 21.4k | 24.4k | 1.90k | 3.26k |
-| xbbcode-parser (JS) | 332k | 264k | 63.1k | 40.8k | 18.5k | 32.3k | 5.61k | 5.39k | 1.35k |
-| @bbob/html (JS) | 392k | 70.8k | 116k | 43.7k | 32.1k | 6.60k | 5.62k | 1.78k | 2.63k |
-| Epochtalk (JS) | 3.49M | 1.48M | 51.5k | 34.4k | 13.7k | 16.2k | 4.89k | 4.32k | 1.12k |
-| s9e/text-formatter (PHP) | 936k | 434k | 48.1k | 46.1k | 16.4k | 20.2k | 6.07k | 3.48k | 917 |
-| Discourse (JS) | 92.7k | 39.3k | 25.8k | 22.7k | 10.9k | 36.0k | 5.40k | 1.04k | 1.95k |
-| dracory/base/bbcode (Go) | 5.83k | 5.65k | 5.69k | 5.50k | 5.26k | 3.54k | 4.16k | 2.76k | 2.60k |
-| vanilla/nbbc (PHP) | 681k | 295k | 40.6k | 30.7k | 12.8k | 11.4k | 5.47k | 2.36k | 631 |
-| nbbcjs (JS) | 203k | 145k | 29.1k | 28.5k | 10.5k | 3.90k | 4.49k | 1.79k | 622 |
-| moechat/parser (Go) | 9.13M | 5.84M | 27.0k | 461k | 14.1k | 55.3k | 7.82k | 1.30k | 345 |
-| thunderer/shortcode (PHP) | 351k | 39.2k | 44.5k | 8.72k | 11.8k | 2.33k | 2.73k | 700 | 408 |
-| mjohnson/decoda (PHP) | 61.1k | 51.1k | 29.5k | 18.3k | 9.12k | 23.6k | 2.59k | 164 | 101 |
-| chriskonnertz/bbcode (PHP) | 482k | 23.3k | 79.9k | 16.0k | 15.6k | 2.10k | 3.42k | 47 | 209 |
+| fast-bbcode (Go) | 17.7M | 6.04M | 1.82M | 1.32M | 726k | 761k | 388k | 97.3k | 50.2k |
+| ya-bbcode (JS) | 7.00M | 6.27M | 786k | 586k | 222k | 92.1k | 201k | 69.6k | 19.8k |
+| KitlerUA/bbparser (Go) | 12.9M | 4.93M | 922k | 428k | 228k | – | 75.2k | 16.7k | 5.29k |
+| golonka/bbcodeparser (PHP) | 1.09M | 886k | 686k | 346k | 279k | 188k | 178k | 62.9k | 45.3k |
+| genert/bbcode (PHP) | 907k | 722k | 622k | 356k | 298k | 175k | 188k | 62.3k | 37.1k |
+| Azareal/Gosora (Go) | 11.9M | 3.85M | 940k | – | – | – | – | 2.91k | – |
+| bbcode (JS) | 4.13M | 3.33M | 413k | 329k | 157k | 83.1k | 71.9k | 45.3k | 13.2k |
+| usips/bbcode-rs (Rust) | 6.19M | 597k | 636k | 333k | 216k | 78.6k | 88.4k | 13.8k | 16.1k |
+| BBClash (Rust) | 2.43M | 794k | 525k | 290k | 169k | 23.3k | 67.2k | 16.2k | 10.4k |
+| PECL bbcode (C) | 1.00M | 669k | 405k | 229k | 116k | 166k | 48.6k | 24.0k | 7.33k |
+| bbcode-parser (JS) | 1.37M | 1.12M | 286k | – | – | 61.1k | – | – | – |
+| vimagination/bbcode (Go) | 1.85M | 524k | 262k | 224k | 97.5k | 34.6k | 52.4k | 10.4k | 6.26k |
+| js-bbcode-parser (JS) | 318k | 231k | 188k | 157k | 116k | 84.1k | – | 15.3k | 19.0k |
+| msg7086/lucid-bbcode (Go) | 341k | 328k | 199k | 185k | 102k | 30.3k | 52.4k | 23.4k | 10.6k |
+| jbbcode/jbbcode (PHP) | 1.95M | 1.70M | 144k | 108k | 39.3k | – | – | 8.60k | 1.94k |
+| frustra/bbcode (Go) | 1.43M | 1.12M | 192k | 170k | 58.5k | 14.7k | – | 8.93k | 3.29k |
+| bbcode-compiler (JS) | 708k | 732k | 221k | – | 81.7k | 8.38k | 40.2k | 20.4k | 4.30k |
+| bbcodejs (JS) | 1.76M | 1.14M | 177k | 121k | 44.9k | 12.3k | 18.1k | 9.73k | 2.29k |
+| bbcodelib (C++) | 1.40M | 131k | 291k | 93.2k | 92.7k | 24.1k | 35.5k | 3.77k | 5.58k |
+| namreg/bbgo (Go) | 937k | 334k | 196k | 138k | 59.1k | 11.2k | 27.1k | 6.91k | 4.20k |
+| moechat/parser (Go) | 9.19M | 5.98M | 27.0k | 327k | 14.0k | 55.4k | – | 1.30k | 345 |
+| bulletin-board-code (JS) | 1.57M | 847k | 137k | 123k | 37.6k | 8.51k | 15.0k | 7.19k | 2.40k |
+| bbscope (Rust) | 1.05M | 65.3k | 227k | 48.8k | 61.3k | 20.9k | 24.0k | 1.83k | 2.90k |
+| Epochtalk (JS) | 3.49M | 1.51M | 52.1k | 34.9k | 13.9k | 16.4k | 4.97k | 4.38k | 1.14k |
+| s9e/text-formatter (PHP) | 979k | 449k | 49.0k | 46.8k | 16.5k | 20.3k | 6.07k | 3.59k | 942 |
+| xbbcode-parser (JS) | 335k | 266k | 63.6k | 40.8k | 18.4k | 32.7k | 5.65k | 5.45k | 1.37k |
+| @bbob/html (JS) | 389k | 71.3k | 117k | 43.9k | 32.1k | 6.61k | 5.61k | 1.78k | 2.60k |
+| vanilla/nbbc (PHP) | 695k | 297k | 40.2k | 30.5k | 12.7k | 11.5k | 5.37k | 2.37k | 626 |
+| nbbcjs (JS) | 205k | 145k | 29.8k | 28.8k | 10.7k | 3.96k | 4.52k | 1.82k | 630 |
+| Discourse (JS) | 92.6k | 39.4k | 25.8k | – | 10.6k | 36.0k | – | 1.03k | 965 |
+| thunderer/shortcode (PHP) | 350k | 39.8k | 44.5k | 8.79k | 11.9k | 2.40k | 2.76k | 706 | 409 |
+| chriskonnertz/bbcode (PHP) | 491k | 23.4k | 80.1k | 16.1k | 15.7k | 2.11k | 3.43k | 47 | 210 |
+| mjohnson/decoda (PHP) | 62.2k | 52.0k | 30.0k | 18.5k | 9.14k | 22.1k | 2.58k | 164 | 101 |
+| dracory/base/bbcode (Go) | 5.78k | 5.60k | 5.63k | – | 5.26k | 3.60k | 4.12k | 2.74k | 2.61k |
 
 ## Posts parsed into a tree
 
 Posts per second, for libraries that can parse without rendering.
 
-| Library | one-liner | plain | reply | quotes | typical | code | list | article | rainbow |
+| Library | one-liner | plain | reply | nested quotes | typical | code | list | article | rainbow |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| fast-bbcode (Go) | 39.7M | 39.5M | 7.36M | 5.72M | 2.62M | 1.77M | 1.08M | 545k | 106k |
-| bbcpp (C++) | 8.87M | 4.74M | 823k | 456k | 215k | 56.1k | 118k | 34.3k | 7.21k |
-| legendary-code/bbcode (Go) | 541k | 53.3k | 191k | 49.4k | 54.3k | 12.6k | 18.8k | 1.47k | 5.32k |
-| bbcode-tagger (Rust) | 418k | 41.5k | 135k | 35.8k | 42.3k | 9.32k | 12.9k | 1.25k | 5.69k |
+| fast-bbcode (Go) | 53.7M | 50.3M | 7.55M | 5.83M | 2.62M | 1.77M | 1.11M | 555k | 109k |
+| bbcpp (C++) | 8.84M | 4.68M | 818k | 453k | 211k | 55.0k | 116k | 33.7k | 7.09k |
+| legendary-code/bbcode (Go) | 547k | 53.2k | 192k | 49.6k | 54.8k | 12.7k | 18.5k | 1.48k | 5.47k |
+| bbcode-tagger (Rust) | 429k | 42.1k | 137k | 36.9k | 43.1k | 9.45k | 13.3k | 1.28k | 5.79k |

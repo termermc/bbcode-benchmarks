@@ -11,104 +11,104 @@
 <text class="sub" x="16" y="44">One thread, higher is better</text>
 <text class="label" x="180" y="70" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="58" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="70">2.18M posts/s</text>
+<text class="value" x="638.0" y="70">2.27M posts/s</text>
 <text class="label" x="180" y="96" text-anchor="end">ya-bbcode (JS)</text>
-<rect class="bar" x="190" y="84" width="178.0" height="16" rx="4"/>
-<text class="value" x="376.0" y="96">883k posts/s</text>
+<rect class="bar" x="190" y="84" width="174.4" height="16" rx="4"/>
+<text class="value" x="372.4" y="96">900k posts/s</text>
 <text class="label" x="180" y="122" text-anchor="end">Azareal/Gosora (Go)</text>
-<rect class="bar" x="190" y="110" width="139.3" height="16" rx="4"/>
-<text class="value" x="337.3" y="122">691k posts/s</text>
-<text class="label" x="180" y="148" text-anchor="end">genert/bbcode (PHP)</text>
-<rect class="bar" x="190" y="136" width="137.5" height="16" rx="4"/>
-<text class="value" x="335.5" y="148">682k posts/s</text>
-<text class="label" x="180" y="174" text-anchor="end">bbcode (JS)</text>
-<rect class="bar" x="190" y="162" width="133.7" height="16" rx="4"/>
-<text class="value" x="331.7" y="174">664k posts/s</text>
+<rect class="bar" x="190" y="110" width="133.5" height="16" rx="4"/>
+<text class="value" x="331.5" y="122">689k posts/s</text>
+<text class="label" x="180" y="148" text-anchor="end">bbcode (JS)</text>
+<rect class="bar" x="190" y="136" width="129.4" height="16" rx="4"/>
+<text class="value" x="327.4" y="148">667k posts/s</text>
+<text class="label" x="180" y="174" text-anchor="end">genert/bbcode (PHP)</text>
+<rect class="bar" x="190" y="162" width="119.4" height="16" rx="4"/>
+<text class="value" x="317.4" y="174">616k posts/s</text>
 <text class="label" x="180" y="200" text-anchor="end">golonka/bbcodeparser (PHP)</text>
-<rect class="bar" x="190" y="188" width="126.2" height="16" rx="4"/>
-<text class="value" x="324.2" y="200">626k posts/s</text>
+<rect class="bar" x="190" y="188" width="118.1" height="16" rx="4"/>
+<text class="value" x="316.1" y="200">609k posts/s</text>
 <text class="label" x="180" y="226" text-anchor="end">usips/bbcode-rs (Rust)</text>
-<rect class="bar" x="190" y="214" width="106.3" height="16" rx="4"/>
-<text class="value" x="304.3" y="226">528k posts/s</text>
+<rect class="bar" x="190" y="214" width="102.9" height="16" rx="4"/>
+<text class="value" x="300.9" y="226">531k posts/s</text>
 <text class="label" x="180" y="252" text-anchor="end">PECL bbcode (C)</text>
-<rect class="bar" x="190" y="240" width="97.2" height="16" rx="4"/>
-<text class="value" x="295.2" y="252">482k posts/s</text>
+<rect class="bar" x="190" y="240" width="93.8" height="16" rx="4"/>
+<text class="value" x="291.8" y="252">484k posts/s</text>
 <text class="label" x="180" y="278" text-anchor="end">KitlerUA/bbparser (Go)</text>
-<rect class="bar" x="190" y="266" width="94.5" height="16" rx="4"/>
-<text class="value" x="292.5" y="278">469k posts/s</text>
+<rect class="bar" x="190" y="266" width="90.8" height="16" rx="4"/>
+<text class="value" x="288.8" y="278">468k posts/s</text>
 <text class="label" x="180" y="304" text-anchor="end">bbcode-parser (JS)</text>
-<rect class="bar" x="190" y="292" width="82.0" height="16" rx="4"/>
-<text class="value" x="280.0" y="304">407k posts/s</text>
+<rect class="bar" x="190" y="292" width="79.6" height="16" rx="4"/>
+<text class="value" x="277.6" y="304">411k posts/s</text>
 <text class="label" x="180" y="330" text-anchor="end">BBClash (Rust)</text>
-<rect class="bar" x="190" y="318" width="67.9" height="16" rx="4"/>
-<text class="value" x="265.9" y="330">337k posts/s</text>
+<rect class="bar" x="190" y="318" width="66.2" height="16" rx="4"/>
+<text class="value" x="264.2" y="330">342k posts/s</text>
 <text class="label" x="180" y="356" text-anchor="end">bbcode-compiler (JS)</text>
-<rect class="bar" x="190" y="344" width="60.2" height="16" rx="4"/>
-<text class="value" x="258.2" y="356">299k posts/s</text>
+<rect class="bar" x="190" y="344" width="58.1" height="16" rx="4"/>
+<text class="value" x="256.1" y="356">300k posts/s</text>
 <text class="label" x="180" y="382" text-anchor="end">vimagination/bbcode (Go)</text>
-<rect class="bar" x="190" y="370" width="58.8" height="16" rx="4"/>
-<text class="value" x="256.8" y="382">292k posts/s</text>
+<rect class="bar" x="190" y="370" width="56.3" height="16" rx="4"/>
+<text class="value" x="254.3" y="382">291k posts/s</text>
 <text class="label" x="180" y="408" text-anchor="end">jbbcode/jbbcode (PHP)</text>
-<rect class="bar" x="190" y="396" width="52.3" height="16" rx="4"/>
-<text class="value" x="250.3" y="408">260k posts/s</text>
+<rect class="bar" x="190" y="396" width="49.5" height="16" rx="4"/>
+<text class="value" x="247.5" y="408">255k posts/s</text>
 <text class="label" x="180" y="434" text-anchor="end">msg7086/lucid-bbcode (Go)</text>
-<rect class="bar" x="190" y="422" width="49.4" height="16" rx="4"/>
-<text class="value" x="247.4" y="434">245k posts/s</text>
+<rect class="bar" x="190" y="422" width="46.9" height="16" rx="4"/>
+<text class="value" x="244.9" y="434">242k posts/s</text>
 <text class="label" x="180" y="460" text-anchor="end">bbcodejs (JS)</text>
-<rect class="bar" x="190" y="448" width="47.6" height="16" rx="4"/>
-<text class="value" x="245.6" y="460">236k posts/s</text>
+<rect class="bar" x="190" y="448" width="46.4" height="16" rx="4"/>
+<text class="value" x="244.4" y="460">239k posts/s</text>
 <text class="label" x="180" y="486" text-anchor="end">frustra/bbcode (Go)</text>
-<rect class="bar" x="190" y="474" width="40.1" height="16" rx="4"/>
-<text class="value" x="238.1" y="486">199k posts/s</text>
-<text class="label" x="180" y="512" text-anchor="end">js-bbcode-parser (JS)</text>
-<rect class="bar" x="190" y="500" width="38.3" height="16" rx="4"/>
-<text class="value" x="236.3" y="512">190k posts/s</text>
-<text class="label" x="180" y="538" text-anchor="end">bulletin-board-code (JS)</text>
-<rect class="bar" x="190" y="526" width="37.9" height="16" rx="4"/>
-<text class="value" x="235.9" y="538">188k posts/s</text>
-<text class="label" x="180" y="564" text-anchor="end">bbcodelib (C++)</text>
-<rect class="bar" x="190" y="552" width="36.4" height="16" rx="4"/>
-<text class="value" x="234.4" y="564">180k posts/s</text>
+<rect class="bar" x="190" y="474" width="38.2" height="16" rx="4"/>
+<text class="value" x="236.2" y="486">197k posts/s</text>
+<text class="label" x="180" y="512" text-anchor="end">bulletin-board-code (JS)</text>
+<rect class="bar" x="190" y="500" width="36.4" height="16" rx="4"/>
+<text class="value" x="234.4" y="512">188k posts/s</text>
+<text class="label" x="180" y="538" text-anchor="end">bbcodelib (C++)</text>
+<rect class="bar" x="190" y="526" width="35.1" height="16" rx="4"/>
+<text class="value" x="233.1" y="538">181k posts/s</text>
+<text class="label" x="180" y="564" text-anchor="end">js-bbcode-parser (JS)</text>
+<rect class="bar" x="190" y="552" width="33.2" height="16" rx="4"/>
+<text class="value" x="231.2" y="564">171k posts/s</text>
 <text class="label" x="180" y="590" text-anchor="end">namreg/bbgo (Go)</text>
-<rect class="bar" x="190" y="578" width="31.7" height="16" rx="4"/>
-<text class="value" x="229.7" y="590">157k posts/s</text>
+<rect class="bar" x="190" y="578" width="30.3" height="16" rx="4"/>
+<text class="value" x="228.3" y="590">156k posts/s</text>
 <text class="label" x="180" y="616" text-anchor="end">xbbcode-parser (JS)</text>
-<rect class="bar" x="190" y="604" width="29.7" height="16" rx="4"/>
-<text class="value" x="227.7" y="616">147k posts/s</text>
+<rect class="bar" x="190" y="604" width="28.6" height="16" rx="4"/>
+<text class="value" x="226.6" y="616">148k posts/s</text>
 <text class="label" x="180" y="642" text-anchor="end">s9e/text-formatter (PHP)</text>
-<rect class="bar" x="190" y="630" width="27.8" height="16" rx="4"/>
-<text class="value" x="225.8" y="642">138k posts/s</text>
+<rect class="bar" x="190" y="630" width="27.1" height="16" rx="4"/>
+<text class="value" x="225.1" y="642">140k posts/s</text>
 <text class="label" x="180" y="668" text-anchor="end">bbscope (Rust)</text>
-<rect class="bar" x="190" y="656" width="22.9" height="16" rx="4"/>
-<text class="value" x="220.9" y="668">114k posts/s</text>
+<rect class="bar" x="190" y="656" width="21.6" height="16" rx="4"/>
+<text class="value" x="219.6" y="668">112k posts/s</text>
 <text class="label" x="180" y="694" text-anchor="end">Epochtalk (JS)</text>
-<rect class="bar" x="190" y="682" width="21.8" height="16" rx="4"/>
-<text class="value" x="219.8" y="694">108k posts/s</text>
+<rect class="bar" x="190" y="682" width="21.3" height="16" rx="4"/>
+<text class="value" x="219.3" y="694">110k posts/s</text>
 <text class="label" x="180" y="720" text-anchor="end">moechat/parser (Go)</text>
-<rect class="bar" x="190" y="708" width="16.3" height="16" rx="4"/>
-<text class="value" x="214.3" y="720">80.8k posts/s</text>
+<rect class="bar" x="190" y="708" width="15.6" height="16" rx="4"/>
+<text class="value" x="213.6" y="720">80.4k posts/s</text>
 <text class="label" x="180" y="746" text-anchor="end">vanilla/nbbc (PHP)</text>
-<rect class="bar" x="190" y="734" width="15.7" height="16" rx="4"/>
-<text class="value" x="213.7" y="746">78.1k posts/s</text>
+<rect class="bar" x="190" y="734" width="15.0" height="16" rx="4"/>
+<text class="value" x="213.0" y="746">77.4k posts/s</text>
 <text class="label" x="180" y="772" text-anchor="end">@bbob/html (JS)</text>
-<rect class="bar" x="190" y="760" width="14.6" height="16" rx="4"/>
-<text class="value" x="212.6" y="772">72.5k posts/s</text>
+<rect class="bar" x="190" y="760" width="13.8" height="16" rx="4"/>
+<text class="value" x="211.8" y="772">71.4k posts/s</text>
 <text class="label" x="180" y="798" text-anchor="end">nbbcjs (JS)</text>
-<rect class="bar" x="190" y="786" width="9.4" height="16" rx="4"/>
-<text class="value" x="207.4" y="798">46.7k posts/s</text>
+<rect class="bar" x="190" y="786" width="9.2" height="16" rx="4"/>
+<text class="value" x="207.2" y="798">47.4k posts/s</text>
 <text class="label" x="180" y="824" text-anchor="end">thunderer/shortcode (PHP)</text>
-<rect class="bar" x="190" y="812" width="4.8" height="16" rx="4"/>
-<text class="value" x="202.8" y="824">23.9k posts/s</text>
+<rect class="bar" x="190" y="812" width="4.7" height="16" rx="4"/>
+<text class="value" x="202.7" y="824">24.1k posts/s</text>
 <text class="label" x="180" y="850" text-anchor="end">Discourse (JS)</text>
 <rect class="bar" x="190" y="838" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="850">15.0k posts/s</text>
+<text class="value" x="202.0" y="850">14.9k posts/s</text>
 <text class="label" x="180" y="876" text-anchor="end">dracory/base/bbcode (Go)</text>
 <rect class="bar" x="190" y="864" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="876">5.66k posts/s</text>
+<text class="value" x="202.0" y="876">5.65k posts/s</text>
 <text class="label" x="180" y="902" text-anchor="end">mjohnson/decoda (PHP)</text>
 <rect class="bar" x="190" y="890" width="4.0" height="16" rx="4"/>
 <text class="value" x="202.0" y="902">3.50k posts/s</text>
 <text class="label" x="180" y="928" text-anchor="end">chriskonnertz/bbcode (PHP)</text>
 <rect class="bar" x="190" y="916" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="928">2.93k posts/s</text>
+<text class="value" x="202.0" y="928">2.94k posts/s</text>
 </svg>

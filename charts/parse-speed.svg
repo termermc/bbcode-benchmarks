@@ -13,126 +13,126 @@
 <text class="panel" x="16" y="76">one-liner</text>
 <text class="label" x="180" y="98" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="86" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="98">39.7M posts/s</text>
+<text class="value" x="638.0" y="98">53.7M posts/s</text>
 <text class="label" x="180" y="124" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="112" width="98.4" height="16" rx="4"/>
-<text class="value" x="296.4" y="124">8.87M posts/s</text>
+<rect class="bar" x="190" y="112" width="72.5" height="16" rx="4"/>
+<text class="value" x="270.5" y="124">8.84M posts/s</text>
 <text class="label" x="180" y="150" text-anchor="end">legendary-code/bbcode (Go)</text>
-<rect class="bar" x="190" y="138" width="6.0" height="16" rx="4"/>
-<text class="value" x="204.0" y="150">541k posts/s</text>
+<rect class="bar" x="190" y="138" width="4.5" height="16" rx="4"/>
+<text class="value" x="202.5" y="150">547k posts/s</text>
 <text class="label" x="180" y="176" text-anchor="end">bbcode-tagger (Rust)</text>
-<rect class="bar" x="190" y="164" width="4.6" height="16" rx="4"/>
-<text class="value" x="202.6" y="176">418k posts/s</text>
+<rect class="bar" x="190" y="164" width="4.0" height="16" rx="4"/>
+<text class="value" x="202.0" y="176">429k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="196" y2="196"/>
 <text class="panel" x="16" y="214">plain</text>
 <text class="label" x="180" y="236" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="224" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="236">39.5M posts/s</text>
+<text class="value" x="638.0" y="236">50.3M posts/s</text>
 <text class="label" x="180" y="262" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="250" width="52.8" height="16" rx="4"/>
-<text class="value" x="250.8" y="262">4.74M posts/s</text>
+<rect class="bar" x="190" y="250" width="40.9" height="16" rx="4"/>
+<text class="value" x="238.9" y="262">4.68M posts/s</text>
 <text class="label" x="180" y="288" text-anchor="end">legendary-code/bbcode (Go)</text>
 <rect class="bar" x="190" y="276" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="288">53.3k posts/s</text>
+<text class="value" x="202.0" y="288">53.2k posts/s</text>
 <text class="label" x="180" y="314" text-anchor="end">bbcode-tagger (Rust)</text>
 <rect class="bar" x="190" y="302" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="314">41.5k posts/s</text>
+<text class="value" x="202.0" y="314">42.1k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="334" y2="334"/>
 <text class="panel" x="16" y="352">reply</text>
 <text class="label" x="180" y="374" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="362" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="374">7.36M posts/s</text>
+<text class="value" x="638.0" y="374">7.55M posts/s</text>
 <text class="label" x="180" y="400" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="388" width="49.2" height="16" rx="4"/>
-<text class="value" x="247.2" y="400">823k posts/s</text>
+<rect class="bar" x="190" y="388" width="47.7" height="16" rx="4"/>
+<text class="value" x="245.7" y="400">818k posts/s</text>
 <text class="label" x="180" y="426" text-anchor="end">legendary-code/bbcode (Go)</text>
-<rect class="bar" x="190" y="414" width="11.5" height="16" rx="4"/>
-<text class="value" x="209.5" y="426">191k posts/s</text>
+<rect class="bar" x="190" y="414" width="11.2" height="16" rx="4"/>
+<text class="value" x="209.2" y="426">192k posts/s</text>
 <text class="label" x="180" y="452" text-anchor="end">bbcode-tagger (Rust)</text>
-<rect class="bar" x="190" y="440" width="8.1" height="16" rx="4"/>
-<text class="value" x="206.1" y="452">135k posts/s</text>
+<rect class="bar" x="190" y="440" width="8.0" height="16" rx="4"/>
+<text class="value" x="206.0" y="452">137k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="472" y2="472"/>
-<text class="panel" x="16" y="490">quotes</text>
+<text class="panel" x="16" y="490">nested quotes</text>
 <text class="label" x="180" y="512" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="500" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="512">5.72M posts/s</text>
+<text class="value" x="638.0" y="512">5.83M posts/s</text>
 <text class="label" x="180" y="538" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="526" width="35.1" height="16" rx="4"/>
-<text class="value" x="233.1" y="538">456k posts/s</text>
+<rect class="bar" x="190" y="526" width="34.2" height="16" rx="4"/>
+<text class="value" x="232.2" y="538">453k posts/s</text>
 <text class="label" x="180" y="564" text-anchor="end">legendary-code/bbcode (Go)</text>
 <rect class="bar" x="190" y="552" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="564">49.4k posts/s</text>
+<text class="value" x="202.0" y="564">49.6k posts/s</text>
 <text class="label" x="180" y="590" text-anchor="end">bbcode-tagger (Rust)</text>
 <rect class="bar" x="190" y="578" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="590">35.8k posts/s</text>
+<text class="value" x="202.0" y="590">36.9k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="610" y2="610"/>
 <text class="panel" x="16" y="628">typical</text>
 <text class="label" x="180" y="650" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="638" width="440.0" height="16" rx="4"/>
 <text class="value" x="638.0" y="650">2.62M posts/s</text>
 <text class="label" x="180" y="676" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="664" width="36.2" height="16" rx="4"/>
-<text class="value" x="234.2" y="676">215k posts/s</text>
+<rect class="bar" x="190" y="664" width="35.5" height="16" rx="4"/>
+<text class="value" x="233.5" y="676">211k posts/s</text>
 <text class="label" x="180" y="702" text-anchor="end">legendary-code/bbcode (Go)</text>
-<rect class="bar" x="190" y="690" width="9.1" height="16" rx="4"/>
-<text class="value" x="207.1" y="702">54.3k posts/s</text>
+<rect class="bar" x="190" y="690" width="9.2" height="16" rx="4"/>
+<text class="value" x="207.2" y="702">54.8k posts/s</text>
 <text class="label" x="180" y="728" text-anchor="end">bbcode-tagger (Rust)</text>
-<rect class="bar" x="190" y="716" width="7.1" height="16" rx="4"/>
-<text class="value" x="205.1" y="728">42.3k posts/s</text>
+<rect class="bar" x="190" y="716" width="7.2" height="16" rx="4"/>
+<text class="value" x="205.2" y="728">43.1k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="748" y2="748"/>
 <text class="panel" x="16" y="766">code</text>
 <text class="label" x="180" y="788" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="776" width="440.0" height="16" rx="4"/>
 <text class="value" x="638.0" y="788">1.77M posts/s</text>
 <text class="label" x="180" y="814" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="802" width="14.0" height="16" rx="4"/>
-<text class="value" x="212.0" y="814">56.1k posts/s</text>
+<rect class="bar" x="190" y="802" width="13.7" height="16" rx="4"/>
+<text class="value" x="211.7" y="814">55.0k posts/s</text>
 <text class="label" x="180" y="840" text-anchor="end">legendary-code/bbcode (Go)</text>
 <rect class="bar" x="190" y="828" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="840">12.6k posts/s</text>
+<text class="value" x="202.0" y="840">12.7k posts/s</text>
 <text class="label" x="180" y="866" text-anchor="end">bbcode-tagger (Rust)</text>
 <rect class="bar" x="190" y="854" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="866">9.32k posts/s</text>
+<text class="value" x="202.0" y="866">9.45k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="886" y2="886"/>
 <text class="panel" x="16" y="904">list</text>
 <text class="label" x="180" y="926" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="914" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="926">1.08M posts/s</text>
+<text class="value" x="638.0" y="926">1.11M posts/s</text>
 <text class="label" x="180" y="952" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="940" width="48.2" height="16" rx="4"/>
-<text class="value" x="246.2" y="952">118k posts/s</text>
+<rect class="bar" x="190" y="940" width="46.1" height="16" rx="4"/>
+<text class="value" x="244.1" y="952">116k posts/s</text>
 <text class="label" x="180" y="978" text-anchor="end">legendary-code/bbcode (Go)</text>
-<rect class="bar" x="190" y="966" width="7.7" height="16" rx="4"/>
-<text class="value" x="205.7" y="978">18.8k posts/s</text>
+<rect class="bar" x="190" y="966" width="7.3" height="16" rx="4"/>
+<text class="value" x="205.3" y="978">18.5k posts/s</text>
 <text class="label" x="180" y="1004" text-anchor="end">bbcode-tagger (Rust)</text>
 <rect class="bar" x="190" y="992" width="5.3" height="16" rx="4"/>
-<text class="value" x="203.3" y="1004">12.9k posts/s</text>
+<text class="value" x="203.3" y="1004">13.3k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="1024" y2="1024"/>
 <text class="panel" x="16" y="1042">article</text>
 <text class="label" x="180" y="1064" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="1052" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="1064">545k posts/s</text>
+<text class="value" x="638.0" y="1064">555k posts/s</text>
 <text class="label" x="180" y="1090" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="1078" width="27.7" height="16" rx="4"/>
-<text class="value" x="225.7" y="1090">34.3k posts/s</text>
+<rect class="bar" x="190" y="1078" width="26.7" height="16" rx="4"/>
+<text class="value" x="224.7" y="1090">33.7k posts/s</text>
 <text class="label" x="180" y="1116" text-anchor="end">legendary-code/bbcode (Go)</text>
 <rect class="bar" x="190" y="1104" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="1116">1.47k posts/s</text>
+<text class="value" x="202.0" y="1116">1.48k posts/s</text>
 <text class="label" x="180" y="1142" text-anchor="end">bbcode-tagger (Rust)</text>
 <rect class="bar" x="190" y="1130" width="4.0" height="16" rx="4"/>
-<text class="value" x="202.0" y="1142">1.25k posts/s</text>
+<text class="value" x="202.0" y="1142">1.28k posts/s</text>
 <line class="grid" x1="16" x2="744" y1="1162" y2="1162"/>
 <text class="panel" x="16" y="1180">rainbow</text>
 <text class="label" x="180" y="1202" text-anchor="end">fast-bbcode (Go)</text>
 <rect class="bar" x="190" y="1190" width="440.0" height="16" rx="4"/>
-<text class="value" x="638.0" y="1202">106k posts/s</text>
+<text class="value" x="638.0" y="1202">109k posts/s</text>
 <text class="label" x="180" y="1228" text-anchor="end">bbcpp (C++)</text>
-<rect class="bar" x="190" y="1216" width="29.8" height="16" rx="4"/>
-<text class="value" x="227.8" y="1228">7.21k posts/s</text>
+<rect class="bar" x="190" y="1216" width="28.7" height="16" rx="4"/>
+<text class="value" x="226.7" y="1228">7.09k posts/s</text>
 <text class="label" x="180" y="1254" text-anchor="end">bbcode-tagger (Rust)</text>
-<rect class="bar" x="190" y="1242" width="23.5" height="16" rx="4"/>
-<text class="value" x="221.5" y="1254">5.69k posts/s</text>
+<rect class="bar" x="190" y="1242" width="23.4" height="16" rx="4"/>
+<text class="value" x="221.4" y="1254">5.79k posts/s</text>
 <text class="label" x="180" y="1280" text-anchor="end">legendary-code/bbcode (Go)</text>
-<rect class="bar" x="190" y="1268" width="22.0" height="16" rx="4"/>
-<text class="value" x="220.0" y="1280">5.32k posts/s</text>
+<rect class="bar" x="190" y="1268" width="22.1" height="16" rx="4"/>
+<text class="value" x="220.1" y="1280">5.47k posts/s</text>
 </svg>

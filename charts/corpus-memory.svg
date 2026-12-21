@@ -22,17 +22,17 @@
 <rect class="bar" x="190" y="136" width="8.5" height="16" rx="4"/>
 <text class="value" x="206.5" y="148">41.9 MB</text>
 <text class="label" x="180" y="174" text-anchor="end">KitlerUA/bbparser (Go)</text>
-<rect class="bar" x="190" y="162" width="9.7" height="16" rx="4"/>
-<text class="value" x="207.7" y="174">48.2 MB</text>
+<rect class="bar" x="190" y="162" width="9.9" height="16" rx="4"/>
+<text class="value" x="207.9" y="174">48.8 MB</text>
 <text class="label" x="180" y="200" text-anchor="end">msg7086/lucid-bbcode (Go)</text>
 <rect class="bar" x="190" y="188" width="18.2" height="16" rx="4"/>
-<text class="value" x="216.2" y="200">89.9 MB</text>
+<text class="value" x="216.2" y="200">90.0 MB</text>
 <text class="label" x="180" y="226" text-anchor="end">frustra/bbcode (Go)</text>
 <rect class="bar" x="190" y="214" width="36.9" height="16" rx="4"/>
 <text class="value" x="234.9" y="226">182 MB</text>
 <text class="label" x="180" y="252" text-anchor="end">moechat/parser (Go)</text>
-<rect class="bar" x="190" y="240" width="80.0" height="16" rx="4"/>
-<text class="value" x="278.0" y="252">396 MB</text>
+<rect class="bar" x="190" y="240" width="80.1" height="16" rx="4"/>
+<text class="value" x="278.1" y="252">396 MB</text>
 <text class="label" x="180" y="278" text-anchor="end">dracory/base/bbcode (Go)</text>
 <rect class="bar" x="190" y="266" width="440.0" height="16" rx="4"/>
 <text class="value" x="638.0" y="278">2.17 GB</text>
