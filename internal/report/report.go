@@ -208,7 +208,7 @@ func bars(rs map[string]result, libs []string, unit string, higherIsBetter bool)
 
 const (
 	width      = 760
-	labelWidth = 190
+	labelWidth = 210
 	valueWidth = 130
 	rowHeight  = 26
 	barHeight  = 16

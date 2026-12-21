@@ -52,7 +52,7 @@ var contenders = []contender{
 	{"dracory/base/bbcode (Go)", false, func() func(string) string {
 		return dracory.BbcodeToHtml
 	}},
-	{"fast-bbcode (Go)", true, func() func(string) string {
+	{"pkg.termer.net/fast-bbcode (Go)", true, func() func(string) string {
 		p := fast.NewParser()
 		r := fast.NewRenderer(fast.Config{Handlers: fast.HTMLHandlers()})
 		var buf []byte
@@ -132,7 +132,7 @@ func BenchmarkCompare(b *testing.B) {
 // BenchmarkParse compares libraries that can parse BBCode into a tree without rendering it.
 func BenchmarkParse(b *testing.B) {
 	for _, post := range posts.Kinds {
-		b.Run(post.Name+"/fast-bbcode (Go)", func(b *testing.B) {
+		b.Run(post.Name+"/pkg.termer.net/fast-bbcode (Go)", func(b *testing.B) {
 			p := fast.NewParser()
 			benchPost(b, post.Src, func(src string) string {
 				p.Reset()

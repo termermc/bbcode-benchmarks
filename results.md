@@ -28,7 +28,7 @@ The 8,000 anonymized forum posts in sample/anonymized.jsonl, rendered to HTML. M
 
 | Library | Posts per second | MB per second | Memory | Allocations |
 |---|--:|--:|--:|--:|
-| fast-bbcode (Go) | 2.27M | 607.0 | 2.48 MB | 8.02k |
+| pkg.termer.net/fast-bbcode (Go) | 2.27M | 607.0 | 2.48 MB | 8.02k |
 | ya-bbcode (JS) | 900k | 240.6 | – | – |
 | Azareal/Gosora (Go) | 689k | 184.2 | 41.9 MB | 84.4k |
 | bbcode (JS) | 667k | 178.5 | – | – |
@@ -65,11 +65,11 @@ The 8,000 anonymized forum posts in sample/anonymized.jsonl, rendered to HTML. M
 
 ## Posts rendered to HTML
 
-Posts per second, for each kind of post in posts/posts.go. A library has no result for the kinds that it can't render.
+Posts per second, for each kind of post in posts/posts.go. A library has no result for the kinds that it can't render, which posts.Unsupported lists.
 
 | Library | one-liner | plain | reply | nested quotes | typical | code | list | article | rainbow |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| fast-bbcode (Go) | 17.7M | 6.04M | 1.82M | 1.32M | 726k | 761k | 388k | 97.3k | 50.2k |
+| pkg.termer.net/fast-bbcode (Go) | 17.7M | 6.04M | 1.82M | 1.32M | 726k | 761k | 388k | 97.3k | 50.2k |
 | ya-bbcode (JS) | 7.00M | 6.27M | 786k | 586k | 222k | 92.1k | 201k | 69.6k | 19.8k |
 | KitlerUA/bbparser (Go) | 12.9M | 4.93M | 922k | 428k | 228k | – | 75.2k | 16.7k | 5.29k |
 | golonka/bbcodeparser (PHP) | 1.09M | 886k | 686k | 346k | 279k | 188k | 178k | 62.9k | 45.3k |
@@ -110,7 +110,7 @@ Posts per second, for libraries that can parse without rendering.
 
 | Library | one-liner | plain | reply | nested quotes | typical | code | list | article | rainbow |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| fast-bbcode (Go) | 53.7M | 50.3M | 7.55M | 5.83M | 2.62M | 1.77M | 1.11M | 555k | 109k |
+| pkg.termer.net/fast-bbcode (Go) | 53.7M | 50.3M | 7.55M | 5.83M | 2.62M | 1.77M | 1.11M | 555k | 109k |
 | bbcpp (C++) | 8.84M | 4.68M | 818k | 453k | 211k | 55.0k | 116k | 33.7k | 7.09k |
 | legendary-code/bbcode (Go) | 547k | 53.2k | 192k | 49.6k | 54.8k | 12.7k | 18.5k | 1.48k | 5.47k |
 | bbcode-tagger (Rust) | 429k | 42.1k | 137k | 36.9k | 43.1k | 9.45k | 13.3k | 1.28k | 5.79k |
