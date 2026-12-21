@@ -65,7 +65,7 @@ The 8,000 anonymized forum posts in sample/anonymized.jsonl, rendered to HTML. M
 
 ## Posts rendered to HTML
 
-Posts per second, for each kind of post in posts/posts.go. A library has no result for the kinds that it can't render, which posts.Unsupported lists.
+Posts per second, for each kind of post in posts/posts.go. A library has no result for the kinds that it can't render.
 
 | Library | one-liner | plain | reply | nested quotes | typical | code | list | article | rainbow |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
